@@ -5,12 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BrightPath Learning</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
     <div id="app">
+
         <h1>{{ siteName }}</h1>
+
         <p>{{ message }} in {{ location }}</p>
+
+        <article class="lesson-card">
+            <i class="fa" v-bind:class="lesson.icon"></i>
+            <h2>{{ lesson.subject }}</h2>
+            <p>Location: {{ lesson.location }}</p>
+            <p>Price: {{ lesson.price.toFixed(2) }}</p>
+            <p>Available spaces: {{ lesson.spaces }}</p>
+        </article>
         
     </div>
 
