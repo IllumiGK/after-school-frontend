@@ -11,7 +11,7 @@ const myApp = createApp({
                     id: 1001,
                     subject: "Mathematics",
                     location: "Finchley",
-                    price: 35,
+                    price: 40,
                     spaces: 5,
                     icon: "fa-calculator"
                 },
