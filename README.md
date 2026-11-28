@@ -1,2 +1,26 @@
-# after-school-frontend
-Vue.js front-end for CST3144 after-school lesson booking application.
+# BrightPath Learning
+
+An after-school lesson booking application developed for the CST3144 Full Stack Development module.
+
+## Live Website
+
+[HERE](https://illumigk.github.io/after-school-frontend/)
+
+## Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- Vue.js 3
+- Font Awesome 4.7
+
+## Current Functionality
+
+- Dynamic display of multiple after-school lessons.
+- Display of lesson subjects, locations, prices and available spaces.
+- Data-driven lesson icons using Vue.js.
+- Automatic rendering of lesson cards using v-for.
+
+## Development Status
+
+This application is currently under development.
