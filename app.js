@@ -6,14 +6,32 @@ const myApp = createApp({
             siteName: "BrightPath Learning",
             message: "Discover your next after-school lesson",
             location: "London.",
-            lesson: {
-                id: 1001,
-                subject: "Mathematics",
-                location: "Hendon",
-                price: 35,
-                spaces: 5,
-                icon: "fa-calculator"
-            }
+            lessons: [
+                {
+                    id: 1001,
+                    subject: "Mathematics",
+                    location: "Finchley",
+                    price: 35,
+                    spaces: 5,
+                    icon: "fa-calculator"
+                },
+                {
+                    id: 1002,
+                    subject: "Computer Science",
+                    location: "Hendon",
+                    price: 50,
+                    spaces: 5,
+                    icon: "fa-laptop" 
+                },
+                {
+                    id: 1003,
+                    subject: "Chemistry",
+                    location: "Euston",
+                    price: 45,
+                    spaces: 5,
+                    icon: "fa-flask" 
+                }
+            ]
         };
     }
 });

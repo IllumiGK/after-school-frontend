@@ -15,7 +15,7 @@
 
         <p>{{ message }} in {{ location }}</p>
 
-        <article class="lesson-card">
+        <article class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
             <i class="fa" v-bind:class="lesson.icon"></i>
             <h2>{{ lesson.subject }}</h2>
             <p>Location: {{ lesson.location }}</p>
