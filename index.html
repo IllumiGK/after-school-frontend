@@ -15,6 +15,9 @@
 
         <p>{{ message }} in {{ location }}</p>
 
+        <p>Browse our {{ totalLessons }} available lessons
+            with a total of {{ totalSpaces }} available spaces.</p>
+
         <article class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
             <i class="fa" v-bind:class="lesson.icon"></i>
             <h2>{{ lesson.subject }}</h2>

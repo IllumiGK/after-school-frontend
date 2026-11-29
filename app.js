@@ -89,6 +89,18 @@ const myApp = createApp({
                 }
             ]
         };
+    },
+    computed: {
+        totalLessons() {
+            return this.lessons.length;
+        },
+        totalSpaces() {
+            let spaces = 0;
+            for (let i = 0; i < this.lessons.length; i++) {
+                spaces += this.lessons[i].spaces;
+            } 
+            return spaces;
+        }
     }
 });
 
