@@ -6,6 +6,8 @@ const myApp = createApp({
             siteName: "BrightPath Learning",
             message: "Discover your next after-school lesson",
             location: "London.",
+            sortAttribute: "subject",
+            sortOrder: "ascending",
             lessons: [
                 {
                     id: 1001,
@@ -101,7 +103,8 @@ const myApp = createApp({
             } 
             return spaces;
         }
-    }
+    },
+
 });
 
 myApp.mount("#app");

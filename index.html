@@ -17,6 +17,28 @@
 
         <p>Browse our {{ totalLessons }} available lessons
             with a total of {{ totalSpaces }} available spaces.</p>
+        
+        <label for="sortAttribute">Sort by:</label>
+
+        <select id="sortAttribute" v-model="sortAttribute">
+            <option value="subject">Subject</option>
+            <option value="location">Location</option>
+            <option value="price">Price</option>
+            <option value="spaces">Availability</option>
+        </select>
+
+        <label>
+            <input type="radio" v-model="sortOrder" value="ascending">
+            Ascending
+        </label>
+
+        <label>
+            <input type="radio" v-model="sortOrder" value="descending">
+            Descending
+        </label>
+
+        <p>Selected attribute: {{ sortAttribute }}</p>
+        <p>Selected order: {{ sortOrder }}</p>
 
         <article class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
             <i class="fa" v-bind:class="lesson.icon"></i>
