@@ -40,7 +40,7 @@
         <p>Selected attribute: {{ sortAttribute }}</p>
         <p>Selected order: {{ sortOrder }}</p>
 
-        <article class="lesson-card" v-for="lesson in lessons" v-bind:key="lesson.id">
+        <article class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
             <i class="fa" v-bind:class="lesson.icon"></i>
             <h2>{{ lesson.subject }}</h2>
             <p>Location: {{ lesson.location }}</p>
