@@ -83,6 +83,22 @@
             
             <h2>Total: {{ cartTotal.toFixed(2) }}</h2>
 
+            <h2>Checkout</h2>
+
+            <label for="customerName">Name:</label>
+            <input id="customerName" type="text"
+                v-model="customerName">
+
+            <label for="customerPhone">Phone number:</label>
+            <input id="customerPhone" type="tel"
+                v-model="customerPhone">
+
+            <button v-on:click="placeOrder" v-bind:disabled="canCheckout === false">
+                Place order
+            </button>
+
+            <h2 v-if="orderConfirmed === true">Congratulations {{ customerName }}, your order is confirmed!</h2>
+
         </section>
         
         

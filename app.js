@@ -10,6 +10,9 @@ const myApp = createApp({
             sortOrder: "ascending",
             cart: [],
             displayCart: false,
+            customerName: "",
+            customerPhone: "",
+            orderConfirmed: false,
             lessons: [
                 {
                     id: 1001,
@@ -160,6 +163,9 @@ const myApp = createApp({
                 total += this.subTotal(lesson);
             }
             return total;
+        },
+        canCheckout() {
+            return /^[A-Za-z]+$/.test(this.customerName) && /^[0-9]+$/.test(this.customerPhone) && this.cart.length > 0;
         }
     },
     methods: {
@@ -192,6 +198,14 @@ const myApp = createApp({
         },
         subTotal(lesson) {
             return (this.quantityCheck(lesson)*lesson.price);
+        },
+        placeOrder() {
+            if (this.canCheckout) {
+                this.orderConfirmed = true;
+                this.cart = [];
+                this.customerName = "";
+                this.customerPhone = "";
+            }
         }
     }
 
