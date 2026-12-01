@@ -40,12 +40,20 @@
         <p>Selected attribute: {{ sortAttribute }}</p>
         <p>Selected order: {{ sortOrder }}</p>
 
+        <p>Cart: {{ cart }}</p>
+
         <article class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
             <i class="fa" v-bind:class="lesson.icon"></i>
             <h2>{{ lesson.subject }}</h2>
             <p>Location: {{ lesson.location }}</p>
             <p>Price: {{ lesson.price.toFixed(2) }}</p>
             <p>Available spaces: {{ lesson.spaces }}</p>
+            <button v-on:click="addToCart(lesson)" v-bind:disabled="canAddToCart(lesson) === false">
+                Add to cart
+            </button>
+            <button v-on:click="removeFromCart(lesson)" v-bind:disabled="canRemoveFromCart(lesson) === false">
+                Remove
+            </button>
         </article>
         
     </div>

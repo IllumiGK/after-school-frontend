@@ -8,6 +8,7 @@ const myApp = createApp({
             location: "London.",
             sortAttribute: "subject",
             sortOrder: "ascending",
+            cart: [],
             lessons: [
                 {
                     id: 1001,
@@ -150,6 +151,29 @@ const myApp = createApp({
             return lessonsCopy;
         }
     },
+    methods: {
+        addToCart(lesson) {
+            if (lesson.spaces > 0) {
+                this.cart.push(lesson.id);
+                lesson.spaces--;
+            }
+        },
+        removeFromCart(lesson) {
+            const index = this.cart.indexOf(lesson.id);
+
+            if (index > -1) {
+                this.cart.splice(index, 1);
+                lesson.spaces++;
+            }
+            
+        },
+        canAddToCart(lesson) {
+            return lesson.spaces > 0;
+        },
+        canRemoveFromCart(lesson) {
+            return this.cart.indexOf(lesson.id) > -1;
+        }
+    }
 
 });
 
