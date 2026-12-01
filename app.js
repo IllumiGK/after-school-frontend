@@ -173,6 +173,7 @@ const myApp = createApp({
             if (lesson.spaces > 0) {
                 this.cart.push(lesson.id);
                 lesson.spaces--;
+                orderConfirmed = false;
             }
         },
         removeFromCart(lesson) {
@@ -206,7 +207,7 @@ const myApp = createApp({
                 this.customerName = "";
                 this.customerPhone = "";
             }
-        }
+        },
     }
 
 });
