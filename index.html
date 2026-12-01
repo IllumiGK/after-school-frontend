@@ -17,44 +17,74 @@
 
         <p>Browse our {{ totalLessons }} available lessons
             with a total of {{ totalSpaces }} available spaces.</p>
+
+        <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0 && displayCart === false">
+            <span v-if="displayCart">Back to lessons</span>
+            <span v-else >Shopping cart ({{ cart.length }})</span>
+        </button>
+        <section v-if="!displayCart">
+
+            <label for="sortAttribute">Sort by:</label>
+
+            <select id="sortAttribute" v-model="sortAttribute">
+                <option value="subject">Subject</option>
+                <option value="location">Location</option>
+                <option value="price">Price</option>
+                <option value="spaces">Availability</option>
+            </select>
+
+            <label>
+                <input type="radio" v-model="sortOrder" value="ascending">
+                Ascending
+            </label>
+
+            <label>
+                <input type="radio" v-model="sortOrder" value="descending">
+                Descending
+            </label>
+
+            <p>Selected attribute: {{ sortAttribute }}</p>
+            <p>Selected order: {{ sortOrder }}</p>
+
+            <p>Cart: {{ cart }}</p>
+
+            <article class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
+                <i class="fa" v-bind:class="lesson.icon"></i>
+                <h2>{{ lesson.subject }}</h2>
+                <p>Location: {{ lesson.location }}</p>
+                <p>Price: {{ lesson.price.toFixed(2) }}</p>
+                <p>Available spaces: {{ lesson.spaces }}</p>
+                <button v-on:click="addToCart(lesson)" v-bind:disabled="canAddToCart(lesson) === false">
+                    Add to cart
+                </button>
+                <button v-on:click="removeFromCart(lesson)" v-bind:disabled="canRemoveFromCart(lesson) === false">
+                    Remove
+                </button>
+            </article>
+
+        </section>
+
+        <section v-else>
+
+            <h2>Your shopping cart</h2>
+
+
+            <article class="lesson-card-cart" v-for="lesson in cartLessons" v-bind:key="lesson.id">
+                <h3>{{ lesson.subject }}</h3>
+                <p>Quantity: {{ quantityCheck(lesson) }}</p>
+                <h3>Subtotal: {{ subTotal(lesson).toFixed(2) }}</h3>
+                <button v-on:click="addToCart(lesson)" v-bind:disabled="canAddToCart(lesson) === false">
+                    Add
+                </button>
+                <button v-on:click="removeFromCart(lesson)" v-bind:disabled="canRemoveFromCart(lesson) === false">
+                    Remove
+                </button>
+            </article>  
+            
+            <h2>Total: {{ cartTotal.toFixed(2) }}</h2>
+
+        </section>
         
-        <label for="sortAttribute">Sort by:</label>
-
-        <select id="sortAttribute" v-model="sortAttribute">
-            <option value="subject">Subject</option>
-            <option value="location">Location</option>
-            <option value="price">Price</option>
-            <option value="spaces">Availability</option>
-        </select>
-
-        <label>
-            <input type="radio" v-model="sortOrder" value="ascending">
-            Ascending
-        </label>
-
-        <label>
-            <input type="radio" v-model="sortOrder" value="descending">
-            Descending
-        </label>
-
-        <p>Selected attribute: {{ sortAttribute }}</p>
-        <p>Selected order: {{ sortOrder }}</p>
-
-        <p>Cart: {{ cart }}</p>
-
-        <article class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
-            <i class="fa" v-bind:class="lesson.icon"></i>
-            <h2>{{ lesson.subject }}</h2>
-            <p>Location: {{ lesson.location }}</p>
-            <p>Price: {{ lesson.price.toFixed(2) }}</p>
-            <p>Available spaces: {{ lesson.spaces }}</p>
-            <button v-on:click="addToCart(lesson)" v-bind:disabled="canAddToCart(lesson) === false">
-                Add to cart
-            </button>
-            <button v-on:click="removeFromCart(lesson)" v-bind:disabled="canRemoveFromCart(lesson) === false">
-                Remove
-            </button>
-        </article>
         
     </div>
 

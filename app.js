@@ -9,6 +9,7 @@ const myApp = createApp({
             sortAttribute: "subject",
             sortOrder: "ascending",
             cart: [],
+            displayCart: false,
             lessons: [
                 {
                     id: 1001,
@@ -149,6 +150,16 @@ const myApp = createApp({
             }
 
             return lessonsCopy;
+        },
+        cartLessons() {
+            return this.lessons.filter(lesson => this.cart.includes(lesson.id));
+        },
+        cartTotal() {
+            let total = 0;
+            for (const lesson of this.cartLessons) {
+                total += this.subTotal(lesson);
+            }
+            return total;
         }
     },
     methods: {
@@ -171,7 +182,16 @@ const myApp = createApp({
             return lesson.spaces > 0;
         },
         canRemoveFromCart(lesson) {
-            return this.cart.indexOf(lesson.id) > -1;
+            return this.cart.includes(lesson.id);
+        },
+        toggleCart() {
+            this.displayCart = !this.displayCart;
+        },
+        quantityCheck(lesson) {
+            return this.cart.filter(id => id === lesson.id).length;
+        },
+        subTotal(lesson) {
+            return (this.quantityCheck(lesson)*lesson.price);
         }
     }
 
