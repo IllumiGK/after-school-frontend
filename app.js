@@ -124,12 +124,64 @@ const myApp = createApp({
         subTotal(lesson) {
             return (this.quantityCheck(lesson)*lesson.price);
         },
-        placeOrder() {
+        async placeOrder() {
             if (this.canCheckout) {
-                this.orderConfirmed = true;
-                this.cart = [];
-                this.customerName = "";
-                this.customerPhone = "";
+                try {
+                    const order = {
+                        name: this.customerName,
+                        phone: this.customerPhone,
+                        lessons: [] 
+                    };
+
+                    for (const lesson of this.cartLessons) {
+                        order.lessons.push({
+                            lessonId: lesson.id,
+                            spaces: this.quantityCheck(lesson)
+                        });
+                    }
+
+                    const response = await fetch(API_URL + "/orders", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(order)
+                    });
+
+                    if (!response.ok) {
+                        alert("Failed to create order.");
+                        return;
+                    }
+
+                    for (const lesson of this.cartLessons) {
+                        const updateResponse = await fetch(
+                            API_URL + "/lessons/" + lesson.id,
+                            {
+                                method: "PUT",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    spaces: lesson.spaces
+                                })
+                            }
+                        );
+
+                        if (!updateResponse.ok) {
+                            alert("Order saved, but availability update failed.");
+                            return;
+                        }
+                    }
+
+                    this.orderConfirmed = true;
+                    this.cart = [];
+                    this.customerName = "";
+                    this.customerPhone = "";
+                }
+                catch (error) {
+                    console.error(error);
+                    alert("Checkout could not be completed. Check before retrying.");
+                }
             }
         },
         
