@@ -1,4 +1,5 @@
 const { createApp } = Vue;
+const API_URL = "http://localhost:3001";
 
 const myApp = createApp({
     data() {
@@ -13,88 +14,7 @@ const myApp = createApp({
             customerName: "",
             customerPhone: "",
             orderConfirmed: false,
-            lessons: [
-                {
-                    id: 1001,
-                    subject: "Mathematics",
-                    location: "Finchley",
-                    price: 40,
-                    spaces: 5,
-                    icon: "fa-calculator"
-                },
-                {
-                    id: 1002,
-                    subject: "Computer Science",
-                    location: "Hendon",
-                    price: 50,
-                    spaces: 5,
-                    icon: "fa-laptop" 
-                },
-                {
-                    id: 1003,
-                    subject: "Chemistry",
-                    location: "Euston",
-                    price: 45,
-                    spaces: 5,
-                    icon: "fa-flask" 
-                },
-                {
-                    id: 1004,
-                    subject: "Music",
-                    location: "Euston",
-                    price: 40,
-                    spaces: 5,
-                    icon: "fa-music"
-                },
-                {
-                    id: 1005,
-                    subject: "Art",
-                    location: "Camden",
-                    price: 25,
-                    spaces: 5,
-                    icon: "fa-paint-brush"
-                },
-                {
-                    id: 1006,
-                    subject: "English",
-                    location: "Hendon",
-                    price: 35,
-                    spaces: 5,
-                    icon: "fa-book"
-                },
-                {
-                    id: 1007,
-                    subject: "Physics",
-                    location: "Finchley",
-                    price: 55,
-                    spaces: 5,
-                    icon: "fa-magnet"
-                },
-                {
-                    id: 1008,
-                    subject: "Geography",
-                    location: "Camden",
-                    price: 25,
-                    spaces: 5,
-                    icon: "fa-globe"
-                },
-                {
-                    id: 1009,
-                    subject: "History",
-                    location: "Euston",
-                    price: 40,
-                    spaces: 5,
-                    icon: "fa-university"
-                },
-                {
-                    id: 1010,
-                    subject: "Photography",
-                    location: "Hendon",
-                    price: 35,
-                    spaces: 5,
-                    icon: "fa-camera"
-                }
-            ]
+            lessons: []
         };
     },
     computed: {
@@ -169,6 +89,10 @@ const myApp = createApp({
         }
     },
     methods: {
+        async fetchLessons() {
+            const response = await fetch(API_URL + "/lessons");
+            this.lessons = await response.json();
+        },
         addToCart(lesson) {
             if (lesson.spaces > 0) {
                 this.cart.push(lesson.id);
@@ -208,7 +132,11 @@ const myApp = createApp({
                 this.customerPhone = "";
             }
         },
-    }
+        
+    },
+    created() {
+        this.fetchLessons();
+    },
 
 });
 
