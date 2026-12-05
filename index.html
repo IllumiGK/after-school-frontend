@@ -23,6 +23,15 @@
             <span v-else >Shopping cart ({{ cart.length }})</span>
         </button>
         <section v-if="!displayCart">
+            <label for="search">Search lessons:</label>
+
+            <input
+                id="search"
+                type="text"
+                v-model="searchTerm"
+                v-on:input="searchLessons"
+                placeholder="Search lessons..."
+            >
 
             <label for="sortAttribute">Sort by:</label>
 
@@ -47,6 +56,8 @@
             <p>Selected order: {{ sortOrder }}</p>
 
             <p>Cart: {{ cart }}</p>
+
+            <p v-if="sortedLessons.length === 0">No matching lessons found.</p>
 
             <article class="lesson-card" v-for="lesson in sortedLessons" v-bind:key="lesson.id">
                 <i class="fa" v-bind:class="lesson.icon"></i>

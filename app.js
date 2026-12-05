@@ -14,6 +14,8 @@ const myApp = createApp({
             customerName: "",
             customerPhone: "",
             orderConfirmed: false,
+            searchTerm: "",
+            searchResultIds: null,
             lessons: []
         };
     },
@@ -29,7 +31,13 @@ const myApp = createApp({
             return spaces;
         },
         sortedLessons() {
-            const lessonsCopy = [...this.lessons];
+            let lessonsCopy = [...this.lessons];
+
+            if (this.searchResultIds !== null) {
+                lessonsCopy = lessonsCopy.filter(lesson =>
+                    this.searchResultIds.includes(lesson.id)
+                );  
+            }
 
             if (this.sortAttribute === "subject") {
                 if (this.sortOrder === "ascending") {
@@ -92,6 +100,39 @@ const myApp = createApp({
         async fetchLessons() {
             const response = await fetch(API_URL + "/lessons");
             this.lessons = await response.json();
+        },
+        async searchLessons() {
+            const term = this.searchTerm.trim();
+
+            if (term === "") {
+                this.searchResultIds = null;
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    API_URL + "/search?q=" + encodeURIComponent(term)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Search failed");
+                }
+
+                const results = await response.json();
+
+                if (term !== this.searchTerm.trim()) {
+                    return;
+                }
+
+                this.searchResultIds = [];
+
+                for (const lesson of results) {
+                    this.searchResultIds.push(lesson.id);
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
         },
         addToCart(lesson) {
             if (lesson.spaces > 0) {
