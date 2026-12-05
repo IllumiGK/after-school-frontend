@@ -24,6 +24,19 @@
         </button>
         <section v-if="!displayCart">
             <label for="search">Search lessons:</label>
+            <label for="teacher">Teacher:</label>
+
+            <select id="teacher" v-model="selectedTeacherId">
+                <option v-bind:value="null">All teachers</option>
+
+                <option
+                    v-for="teacher in teachers"
+                    v-bind:key="teacher.id"
+                    v-bind:value="teacher.id"
+                >
+                    {{ teacher.firstName }} {{ teacher.lastName }}
+                </option>
+            </select>
 
             <input
                 id="search"
@@ -65,6 +78,7 @@
                 <p>Location: {{ lesson.location }}</p>
                 <p>Price: {{ lesson.price.toFixed(2) }}</p>
                 <p>Available spaces: {{ lesson.spaces }}</p>
+                <p>Taught by: {{ lesson.teacherFirstName }} {{ lesson.teacherLastName }}</p>
                 <button v-on:click="addToCart(lesson)" v-bind:disabled="canAddToCart(lesson) === false">
                     Add to cart
                 </button>

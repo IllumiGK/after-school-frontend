@@ -16,6 +16,8 @@ const myApp = createApp({
             orderConfirmed: false,
             searchTerm: "",
             searchResultIds: null,
+            teachers: [],
+            selectedTeacherId: null,
             lessons: []
         };
     },
@@ -37,6 +39,18 @@ const myApp = createApp({
                 lessonsCopy = lessonsCopy.filter(lesson =>
                     this.searchResultIds.includes(lesson.id)
                 );  
+            }
+
+            if (this.selectedTeacherId !== null) {
+                const selectedTeacher = this.teachers.find(
+                    teacher => teacher.id === this.selectedTeacherId
+                );
+
+                if (selectedTeacher) {
+                    lessonsCopy = lessonsCopy.filter(
+                        lesson => selectedTeacher.lessonIds.includes(lesson.id)
+                    );
+                }
             }
 
             if (this.sortAttribute === "subject") {
@@ -100,6 +114,10 @@ const myApp = createApp({
         async fetchLessons() {
             const response = await fetch(API_URL + "/lessons");
             this.lessons = await response.json();
+        },
+        async fetchTeachers() {
+            const response = await fetch(API_URL + "/teachers");
+            this.teachers = await response.json();
         },
         async searchLessons() {
             const term = this.searchTerm.trim();
@@ -229,6 +247,7 @@ const myApp = createApp({
     },
     created() {
         this.fetchLessons();
+        this.fetchTeachers();
     },
 
 });
